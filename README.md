@@ -16,6 +16,7 @@ cd dotfiles
 
 ```sh
 make brew
+make node    # Node 26 LTS via fnm (default) + corepack
 make link    # symlinks: git, zsh, tmux, ghostty, claude (settings + CLAUDE.md + skill-lock)
 make zsh
 make osx
