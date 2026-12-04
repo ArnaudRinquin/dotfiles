@@ -38,6 +38,14 @@ brew:
 	@/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 	@brew bundle
 
+.PHONY: node
+node:
+	@echo "Installing Node 26 LTS via fnm and making it the default"
+	fnm install 26
+	fnm default 26
+	fnm exec --using 26 -- npm install -g corepack
+	fnm exec --using 26 -- corepack enable
+
 .PHONY: osx
 osx:
 	defaults write -g InitialKeyRepeat -int 10
