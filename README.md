@@ -17,7 +17,7 @@ cd dotfiles
 ```sh
 make brew
 make node    # Node 26 LTS via fnm (default) + corepack
-make link    # symlinks: git, zsh, tmux, ghostty, claude (settings + CLAUDE.md + skill-lock)
+make link    # symlinks: git, zsh, tmux, ghostty, claude (settings + skill-lock + skills)
 make zsh
 make osx
 make claude  # restores global Claude Code skills via the vercel `skills` CLI
@@ -29,9 +29,9 @@ make claude  # restores global Claude Code skills via the vercel `skills` CLI
 - **zsh** — `.zshenv` (+ `.init` sourced from `.zshrc`)
 - **tmux** — `tmux/tmux.conf` → `~/.tmux.conf`
 - **ghostty** — `ghostty/` → `~/.config/ghostty` (config + `shaders/cursor.glsl` mauve cursor trail)
-- **claude** — `claude/settings.json` → `~/.claude/`, `claude/CLAUDE.md` → `~/.claude/`, `claude/skill-lock.json` → `~/.agents/.skill-lock.json`
+- **claude** — `claude/settings.json` → `~/.claude/`, `claude/skill-lock.json` → `~/.agents/.skill-lock.json`
 
 ### Claude skills & plugins
 
-`make claude` reinstalls the skills pinned in `claude/skill-lock.json` (impeccable, react-doctor, mattpocock, etc.) into `~/.agents/skills`.
+`make claude` reinstalls the skills pinned in `claude/skill-lock.json` (react-doctor, mattpocock, etc.) into `~/.agents/skills`.
 Plugin-provided skills (figma, code-simplifier, …) come back from the marketplaces enabled in `settings.json` (`enabledPlugins`) — re-add those marketplaces in Claude Code with `/plugin`.
