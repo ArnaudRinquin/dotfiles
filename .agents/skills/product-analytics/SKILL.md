@@ -48,6 +48,15 @@ Not every feature needs every rung — but skipping one should be a decision, no
 - Person props on events = value at ingest time, not the person's current value.
 - The MCP recordings filter can't express "session contains event X" — roster session_ids via SQL first, then `query-session-recordings-list` with `session_ids`.
 
+## Recording insights on the goal map
+
+When a check finds something that changes a goal's outlook (a metric moved, a funnel step broke, quality dropped, a cohort behaves differently), record it as an insight on Arnaud's goal map, even if nothing on the map relates to it yet. See the `goal-map` skill, "Record an insight".
+
+- One insight per metric. Run `goal-map insight keys` first and reuse an existing key; a new reading on the same key supersedes the old insight.
+- `goal-map insight add "<what was observed, with numbers>" --on <goal|stream> --source analysis --by product-analytics --metric-key <key> [--before V] --after V [--unit U] --evidence <dashboard/insight URL> [--threatens|--supports <goal|stream>] [--triggers <item>]`
+- No metric (a qualitative finding from replays): skip `--metric-*`, keep `--evidence` (replay or canvas link).
+- Say it in one line in the answer: `Insight: <title> → threatens <goal>`.
+
 ## Posting to Slack
 
 Headline first (one strong line), then 3–5 compact bullets, dashboard + canvas links. Create with `slack_send_message_draft` — **never auto-send**. One attached draft max per channel; on `draft_already_exists`, report the text inline instead.
