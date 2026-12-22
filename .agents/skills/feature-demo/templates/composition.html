@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Neutral reference for an invented app: desktop before/after, phone before/after, narration. Times match edit.py and
+     narration.py as shipped. For a new kit, keep the mechanics and move the look to kit.css and the helpers to kit.js. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f3f3f1; }
+      #root { position: relative; width: 100%; height: 100%; font-family: Helvetica, Arial, sans-serif; color: #222; background: #f3f3f1; }
+      .clip { position: absolute; inset: 0; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #desk, #phone { position: absolute; top: 28px; overflow: hidden; background: #fff; opacity: 0; box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
+      #desk { left: 216px; width: 1488px; height: 930px; border-radius: 12px; }
+      #phone { left: 752px; width: 416px; height: 900px; border-radius: 36px; border: 8px solid #333; }
+      .cap { position: absolute; left: 216px; right: 216px; top: 976px; opacity: 0; }
+      .cap h2 { font-size: 30px; line-height: 1.15; }
+      .cap p { font-size: 20px; color: #555; line-height: 1.4; }
+      .badge { position: absolute; top: 46px; left: 236px; opacity: 0; font-size: 20px; font-weight: 700; padding: 8px 16px; border-radius: 4px; background: #333; color: #fff; }
+      .badge.m { left: 560px; }
+      .badge.right { left: auto; right: 236px; }
+      .badge.mright { left: 1200px; }
+      .card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; opacity: 0; }
+      .card h1 { font-size: 72px; line-height: 1.08; max-width: 1400px; }
+      .card p { font-size: 30px; color: #555; max-width: 1200px; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1920" data-height="1080">
+      <div id="desk"><div class="cam">
+        <video id="v-desk" class="clip" src="desk.mp4" muted data-start="4.5" data-duration="29.8" data-track-index="0"></video>
+      </div></div>
+      <div id="phone"><div class="cam">
+        <video id="v-mob" class="clip" src="mob.mp4" muted data-start="34.5" data-duration="12.4" data-track-index="1"></video>
+      </div></div>
+      <audio id="voice" src="narration.wav" data-start="0" data-duration="52" data-track-index="2"></audio>
+
+      <div id="intro" class="card">
+        <h1>Avant : chaque plant se saisissait à la main</h1>
+        <p>Maintenant, Potager lit votre plan et crée les parcelles.</p>
+      </div>
+
+      <div id="b1" class="cap"><h2>Une ligne à la fois</h2><p>Douze plants, douze formulaires.</p></div>
+      <div id="a1" class="cap"><h2>Maintenant : on importe le plan</h2><p>Un fichier, et le nombre de rangs.</p></div>
+      <div id="a2" class="cap"><h2>Trop de rangs ? Le champ le dit</h2><p>50 rangs au plus par parcelle.</p></div>
+      <div id="a3" class="cap"><h2>Les parcelles sont prêtes</h2><p>Il ne reste qu'à choisir les dates.</p></div>
+      <div id="m1" class="cap"><h2>Avant, sur téléphone : lecture seule</h2><p>Il fallait revenir à l'ordinateur.</p></div>
+      <div id="m2" class="cap"><h2>Maintenant, l'assistant s'ouvre aussi au jardin</h2><p>La même demande, au même endroit.</p></div>
+
+      <div id="eb" class="badge">Avant</div>
+      <div id="en" class="badge">Maintenant</div>
+      <div id="meb" class="badge m">Avant</div>
+      <div id="men" class="badge m">Maintenant</div>
+      <div id="s1" class="badge right">Accéléré ×6</div>
+      <div id="s2" class="badge right">Accéléré ×5</div>
+      <div id="s3" class="badge mright">Accéléré ×6</div>
+      <div id="h1" class="badge right">Image figée</div>
+
+      <div id="outro" class="card">
+        <h1>Mes parcelles › Importer un plan</h1>
+        <p>Sur ordinateur et sur téléphone.</p>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const W = 1488, H = 930, k = W / 1440;
+      const wide = { scale: 1, x: 0, y: 0 };
+
+      // Zoom s on an app point (recorded CSS px), clamped so the frame never shows outside the app.
+      const focus = (px, py, s) => {
+        const cx = px * k - W / 2, cy = py * k - H / 2;
+        const mx = (s - 1) * W / 2, my = (s - 1) * H / 2;
+        return { scale: s, x: Math.max(-mx, Math.min(mx, -cx * s)), y: Math.max(-my, Math.min(my, -cy * s)) };
+      };
+      // b = a mark's box from rec/marks.json.
+      const focusBox = (b, s) => focus(b.x + b.w / 2, b.y + b.h / 2, s);
+      const cam = (frame, t, d, v, ease = 'power3.inOut') => tl.to(`${frame} .cam`, { ...v, duration: d, ease }, t);
+      const show = (sel, a, b, y = 14) => {
+        tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, a);
+        tl.to(sel, { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
+      };
+
+      show('#intro', .1, 4.6, 30);
+      show('#desk', 4.4, 34.4, 30);
+      show('#phone', 34.4, 46.9, 30);
+
+      // Captions start on their narration cue and end with the line.
+      for (const [sel, a, b] of [
+        ['#b1', 5, 15.1], ['#a1', 15.4, 22.2], ['#a2', 22.4, 28.2], ['#a3', 28.4, 34],
+        ['#m1', 34.9, 38.5], ['#m2', 38.8, 46.6],
+      ]) show(sel, a, b);
+
+      show('#eb', 4.8, 15.2, 0); show('#en', 15.4, 34.1, 0);
+      show('#meb', 34.8, 38.6, 0); show('#men', 38.8, 46.6, 0);
+      show('#s1', 8.2, 9.5, 0); show('#s2', 21, 22.1, 0); show('#s3', 42.3, 43.4, 0);
+      show('#h1', 24.3, 28.2, 0);
+
+      // A slow drift keeps wide shots alive; one zoom, on the detail that is unreadable at full frame.
+      cam('#desk', 5, 9.5, { scale: 1.04 }, 'sine.inOut');
+      cam('#desk', 14.8, .6, wide);
+      cam('#desk', 23.6, .9, focusBox({ x: 560, y: 380, w: 320, h: 60 }, 1.3));
+      cam('#desk', 28, .8, wide);
+      cam('#phone', 38.8, 7, { scale: 1.04 }, 'sine.inOut');
+
+      show('#outro', 46.8, 52.3, 30);
+      // The timeline must reach data-duration, or the render stops early.
+      tl.to('#root', { opacity: 1, duration: .01 }, 51.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
