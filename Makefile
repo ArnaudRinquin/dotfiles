@@ -20,7 +20,7 @@ claude:
 	@echo "Restoring global Claude Code skills (vercel skills CLI)"
 	npx --yes skills add squirrelscan/skills --global --skill "audit-website" -y
 	npx --yes skills add millionco/react-doctor --global --skill "react-doctor" -y
-	npx --yes skills add pbakaus/impeccable --global --skill "arrange,distill,frontend-design,overdrive,typeset" -y
+	npx --yes skills add pbakaus/impeccable --global --skill "arrange,distill,frontend-design,overdrive,teach-impeccable,typeset" -y
 	npx --yes skills add mattpocock/skills --global --skill "grill-me,grill-with-docs,grilling,tdd,write-a-skill,writing-great-skills" -y
 	npx --yes skills add vercel-labs/agent-skills --global --skill "vercel-composition-patterns" -y
 	npx --yes skills add ArnaudRinquin/laptop-bridge --global --skill "slack-ta,linear-ta" -y
