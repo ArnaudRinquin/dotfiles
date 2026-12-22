@@ -17,7 +17,7 @@ Not a bug hunt. Correctness findings belong to `/code-review` or the review bots
 
 ## Steps
 
-1. **Read** — `gh pr view <N> --json title,body,headRefOid,files` + `gh pr diff <N>`. If this session authored the PR, the approved plan (e.g. `/go` Phase 3) is the best source for the *why*.
+1. **Read** — `gh pr view <N> --json title,body,headRefOid,files` + `gh pr diff <N>`. If this session authored the PR, the approved plan (`/go` saves it to a file) is the best source for the *why*.
 2. **Pick 5–7 decisions** — choices a reviewer could reasonably have made differently:
    - data model / schema / migration shape
    - API contract (endpoint, payload, error shape)
