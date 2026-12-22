@@ -60,4 +60,4 @@ If you learn something that changes the criteria, the scope or the risk, come ba
 
 ## Finish
 
-Run `/get-to-clean-pr` with the approved plan. It reuses the review above and does not repeat it. For a visible UI change, capture the "before" screens before your first edit (`/pr-screenshots` says where).
+Run `/get-to-clean-pr` with the approved plan. It reuses the review above and does not repeat it.
